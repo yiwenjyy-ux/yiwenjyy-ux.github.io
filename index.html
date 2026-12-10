@@ -1,44 +1,118 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="auto">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yi · 总导航</title>
-<meta name="description" content="Yi 的个人总导航：视频、社交、店铺与网文作品的全部公开入口。">
+<meta name="description" content="Yi 的个人总导航：视频、社交、店铺与网文作品的全部公开入口。可搜索、可筛选、可收藏到 Dock。">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0e1116; --card:#171c24; --card-hover:#1d242f; --text:#e8ecf1;
-    --muted:#9aa7b5; --accent:#ffb454; --accent2:#6ee7c8; --border:#262f3c;
+    --bg:#0d1015; --bg2:#12161e; --card:#171c25; --card2:#1c232f;
+    --text:#edf1f6; --muted:#98a5b5; --line:#26303e;
+    --acc:#ffb454; --acc2:#6ee7c8; --acc3:#ff8fa3; --acc4:#8ab8ff;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --pastel1:#ffe9c9; --pastel2:#d7f5e9; --pastel3:#ffe0e6; --pastel4:#dde9ff;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f1ea; --bg2:#ece7db; --card:#ffffff; --card2:#faf6ec;
+    --text:#1e242d; --muted:#68727e; --line:#e3ddcd;
+    --shadow:0 10px 26px rgba(90,75,40,.12);
   }
   @media (prefers-color-scheme: light){
-    :root{ --bg:#f6f4ef; --card:#ffffff; --card-hover:#fffaf0; --text:#1d232b;
-      --muted:#66707c; --accent:#e08a00; --accent2:#0d9d78; --border:#e5e0d3; }
+    html[data-theme="auto"]{
+      --bg:#f4f1ea; --bg2:#ece7db; --card:#ffffff; --card2:#faf6ec;
+      --text:#1e242d; --muted:#68727e; --line:#e3ddcd;
+      --shadow:0 10px 26px rgba(90,75,40,.12);
+    }
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
-  body{ background:var(--bg); color:var(--text);
-    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-    line-height:1.6; padding:48px 20px 64px; }
-  .wrap{ max-width:860px; margin:0 auto; }
-  header{ text-align:center; margin-bottom:44px; }
-  .avatar{ width:84px; height:84px; border-radius:50%; margin:0 auto 16px;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
+  html{ scroll-behavior:smooth; }
+  body{
+    background:
+      radial-gradient(900px 480px at 15% -5%, rgba(255,180,84,.14), transparent 60%),
+      radial-gradient(800px 420px at 90% 0%, rgba(110,231,200,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg), var(--bg2));
+    color:var(--text); min-height:100vh;
+    font-family:"General Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    padding:40px 18px 130px;
+  }
+  .wrap{ max-width:920px; margin:0 auto; }
+  /* ---------- hero ---------- */
+  header{ text-align:center; margin-bottom:26px; animation:rise .6s ease both; }
+  .avatar{ width:88px; height:88px; border-radius:28px; margin:0 auto 14px;
+    background:linear-gradient(135deg,var(--acc),var(--acc2));
     display:flex; align-items:center; justify-content:center;
-    font-size:38px; font-weight:700; color:#141414; }
-  h1{ font-size:30px; letter-spacing:.02em; }
+    font-family:"Clash Display",sans-serif; font-size:36px; font-weight:700; color:#161616;
+    box-shadow:var(--shadow); transform:rotate(-3deg); }
+  h1{ font-family:"Clash Display","PingFang SC",sans-serif; font-size:32px; letter-spacing:.02em; }
   .sub{ color:var(--muted); margin-top:8px; font-size:15px; }
-  h2{ font-size:17px; margin:36px 0 14px; padding-left:10px;
-    border-left:4px solid var(--accent); letter-spacing:.05em; }
-  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
-  a.card, .card{ display:block; background:var(--card); border:1px solid var(--border);
-    border-radius:14px; padding:16px 18px; text-decoration:none; color:var(--text);
-    transition:background .15s ease, transform .15s ease; }
-  a.card:hover{ background:var(--card-hover); transform:translateY(-2px); }
-  .card .name{ font-weight:600; font-size:16px; }
-  .card .desc{ color:var(--muted); font-size:13.5px; margin-top:3px; }
-  .tag{ display:inline-block; font-size:11.5px; color:var(--accent2);
-    border:1px solid var(--accent2); border-radius:999px; padding:0 8px;
-    margin-left:8px; vertical-align:2px; opacity:.85; }
-  footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:52px; }
+  .hero-actions{ margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .btn{ border:1px solid var(--line); background:var(--card); color:var(--text);
+    border-radius:999px; padding:8px 16px; font-size:13.5px; cursor:pointer;
+    transition:transform .15s ease, background .15s ease; }
+  .btn:hover{ transform:translateY(-1px); background:var(--card2); }
+  .btn.primary{ background:var(--acc); border-color:var(--acc); color:#191204; font-weight:600; }
+  /* ---------- toolbar ---------- */
+  .toolbar{ position:sticky; top:10px; z-index:20; backdrop-filter:blur(10px);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border:1px solid var(--line); border-radius:16px; padding:10px;
+    display:flex; flex-direction:column; gap:10px; animation:rise .6s .05s ease both; }
+  .search{ display:flex; align-items:center; gap:8px; background:var(--card);
+    border:1px solid var(--line); border-radius:12px; padding:9px 12px; }
+  .search input{ flex:1; background:none; border:none; outline:none; color:var(--text); font-size:15px; }
+  .chips{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{ border:1px solid var(--line); background:var(--card); color:var(--muted);
+    border-radius:999px; padding:6px 14px; font-size:13px; cursor:pointer; transition:all .15s ease; }
+  .chip.on{ background:var(--text); color:var(--bg); border-color:var(--text); font-weight:600; }
+  /* ---------- sections & cards ---------- */
+  section{ margin-top:34px; animation:rise .6s ease both; }
+  h2{ font-size:16px; letter-spacing:.06em; margin-bottom:12px; display:flex; align-items:center; gap:10px; }
+  h2::after{ content:""; flex:1; height:1px; background:var(--line); }
+  h2 .dot{ width:9px; height:9px; border-radius:50%; }
+  .grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  @media (max-width:760px){ .grid{ grid-template-columns:repeat(2,1fr); } }
+  .card{ position:relative; display:block; background:var(--card); border:1px solid var(--line);
+    border-radius:18px; padding:16px; text-decoration:none; color:var(--text);
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease; overflow:hidden; }
+  a.card:hover, .card:hover{ transform:translateY(-3px) scale(1.015); box-shadow:var(--shadow); background:var(--card2); }
+  .card.wide{ grid-column:span 2; }
+  .card .ico{ width:40px; height:40px; border-radius:12px; display:flex; align-items:center;
+    justify-content:center; font-weight:700; font-size:15px; color:#181818; margin-bottom:10px;
+    font-family:"Clash Display",sans-serif; }
+  .p1{ background:var(--pastel1); } .p2{ background:var(--pastel2); }
+  .p3{ background:var(--pastel3); } .p4{ background:var(--pastel4); }
+  .card .name{ font-weight:600; font-size:15.5px; line-height:1.35; }
+  .card .desc{ color:var(--muted); font-size:13px; margin-top:4px; line-height:1.5; }
+  .card .cta{ margin-top:10px; font-size:12.5px; color:var(--acc); font-weight:600; }
+  .fav{ position:absolute; top:10px; right:10px; width:30px; height:30px; border-radius:50%;
+    border:1px solid var(--line); background:var(--card); color:var(--muted); cursor:pointer;
+    font-size:14px; line-height:1; display:flex; align-items:center; justify-content:center; z-index:2; }
+  .fav.on{ color:#191204; background:var(--acc); border-color:var(--acc); }
+  .feature{ background:linear-gradient(120deg,#2b2118,#1c2a24 55%,#232033); color:#f3ede2;
+    border:1px solid #3d3627; }
+  html[data-theme="light"] .feature, html[data-theme="auto"] .feature{ }
+  @media (prefers-color-scheme: light){ html[data-theme="auto"] .feature{ background:linear-gradient(120deg,#ffe9c9,#d7f5e9 60%,#dde9ff); color:#22242a; } }
+  html[data-theme="light"] .feature{ background:linear-gradient(120deg,#ffe9c9,#d7f5e9 60%,#dde9ff); color:#22242a; }
+  .feature .desc{ color:inherit; opacity:.75; }
+  .empty{ display:none; text-align:center; color:var(--muted); padding:34px 0 6px; font-size:14px; }
+  /* ---------- dock ---------- */
+  #dock{ position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:30;
+    display:none; align-items:center; gap:8px; max-width:94vw; overflow-x:auto;
+    background:color-mix(in srgb, var(--card) 82%, transparent); backdrop-filter:blur(12px);
+    border:1px solid var(--line); border-radius:20px; padding:8px 10px; box-shadow:var(--shadow); }
+  #dock.show{ display:flex; }
+  #dock .lbl{ font-size:12px; color:var(--muted); white-space:nowrap; padding:0 2px; }
+  #dock a{ white-space:nowrap; text-decoration:none; color:var(--text); font-size:13px;
+    background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:7px 12px; }
+  footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:56px; }
+  footer .big{ font-family:"Clash Display",sans-serif; font-size:42px; font-weight:700;
+    letter-spacing:.04em; opacity:.14; line-height:1; margin-bottom:10px; }
+  #toast{ position:fixed; left:50%; bottom:86px; transform:translateX(-50%) translateY(20px);
+    background:var(--text); color:var(--bg); border-radius:999px; padding:8px 18px; font-size:13.5px;
+    opacity:0; pointer-events:none; transition:all .25s ease; z-index:40; }
+  #toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  @keyframes rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
 </style>
 </head>
 <body>
@@ -46,58 +120,201 @@
   <header>
     <div class="avatar">Yi</div>
     <h1>Yi 的总导航</h1>
-    <p class="sub">写网文 · 做短视频 · 开小店 · 玩 AI —— 我的全部公开入口都在这一页</p>
+    <p class="sub">写网文 · 做短视频 · 开小店 · 玩 AI —— 全部公开入口都在这一页</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="shareBtn">分享这一页</button>
+      <button class="btn" id="themeBtn">切换深 / 浅色</button>
+    </div>
   </header>
 
-  <h2>视频与社交</h2>
-  <div class="grid">
-    <a class="card" href="https://www.youtube.com/@Wen-g6s2q" target="_blank" rel="noopener">
-      <div class="name">YouTube · Wen</div><div class="desc">@Wen-g6s2q</div></a>
-    <a class="card" href="https://www.youtube.com/@yiyi-e9l5g" target="_blank" rel="noopener">
-      <div class="name">YouTube · yiyi</div><div class="desc">@yiyi-e9l5g</div></a>
-    <a class="card" href="https://www.tiktok.com/@yyw420" target="_blank" rel="noopener">
-      <div class="name">TikTok</div><div class="desc">@yyw420</div></a>
-    <a class="card" href="https://www.tiktok.com/@fear00010" target="_blank" rel="noopener">
-      <div class="name">TikTok · 恐怖短视频</div><div class="desc">@fear00010</div></a>
-    <a class="card" href="https://www.instagram.com/yiyi000218" target="_blank" rel="noopener">
-      <div class="name">Instagram</div><div class="desc">@yiyi000218</div></a>
-    <a class="card" href="https://x.com/lttt8t8" target="_blank" rel="noopener">
-      <div class="name">X / Twitter</div><div class="desc">@lttt8t8</div></a>
-    <div class="card"><div class="name">抖音</div><div class="desc">抖音号 76887500118，App 内搜索关注</div></div>
-    <div class="card"><div class="name">微信公众号<span class="tag">硅基生命维克托</span></div>
-      <div class="desc">聊 AI、聊工具、聊普通人怎么用上新技术 —— 微信内搜索关注</div></div>
-    <div class="card"><div class="name">微信视频号<span class="tag">硅基生命维克托</span></div>
-      <div class="desc">只讲 AI，与公众号同名 —— 微信内搜索关注</div></div>
+  <div class="toolbar">
+    <label class="search">🔍 <input id="q" type="search" placeholder="搜索入口，比如：抖音、宠乐糖、番茄、GitHub…"></label>
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">全部</button>
+      <button class="chip" data-f="video">视频与社交</button>
+      <button class="chip" data-f="shop">小店</button>
+      <button class="chip" data-f="novel">网文作品</button>
+      <button class="chip" data-f="proj">项目</button>
+      <button class="chip" data-f="fav">★ 我的收藏</button>
+    </div>
   </div>
 
-  <h2>小店</h2>
-  <div class="grid">
-    <div class="card"><div class="name">宠乐糖<span class="tag">宠物用品</span></div>
-      <div class="desc">淘宝 / 闲鱼 / 小红书同名搜索「宠乐糖」—— 猫咪用品代发小店</div></div>
-    <a class="card" href="https://yiwenjyy-ux.github.io/christmas-tree-demo/" target="_blank" rel="noopener">
-      <div class="name">赛博粒子圣诞树</div><div class="desc">手势控制的 3D 圣诞树定制，在线演示</div></a>
-  </div>
+  <section data-sec="video">
+    <h2><span class="dot" style="background:var(--acc)"></span>视频与社交</h2>
+    <div class="grid">
+      <a class="card" data-cat="video" data-name="YouTube Wen" href="https://www.youtube.com/@Wen-g6s2q" target="_blank" rel="noopener">
+        <div class="ico p1">YT</div><div class="name">YouTube · Wen</div><div class="desc">@Wen-g6s2q</div></a>
+      <a class="card" data-cat="video" data-name="YouTube yiyi" href="https://www.youtube.com/@yiyi-e9l5g" target="_blank" rel="noopener">
+        <div class="ico p1">YT</div><div class="name">YouTube · yiyi</div><div class="desc">@yiyi-e9l5g</div></a>
+      <a class="card" data-cat="video" data-name="TikTok yyw420" href="https://www.tiktok.com/@yyw420" target="_blank" rel="noopener">
+        <div class="ico p4">TK</div><div class="name">TikTok</div><div class="desc">@yyw420</div></a>
+      <a class="card" data-cat="video" data-name="TikTok 恐怖短视频 fear00010" href="https://www.tiktok.com/@fear00010" target="_blank" rel="noopener">
+        <div class="ico p4">TK</div><div class="name">TikTok · 恐怖短视频</div><div class="desc">@fear00010</div></a>
+      <a class="card" data-cat="video" data-name="Instagram yiyi000218" href="https://www.instagram.com/yiyi000218" target="_blank" rel="noopener">
+        <div class="ico p3">IG</div><div class="name">Instagram</div><div class="desc">@yiyi000218</div></a>
+      <a class="card" data-cat="video" data-name="X Twitter lttt8t8" href="https://x.com/lttt8t8" target="_blank" rel="noopener">
+        <div class="ico p2">X</div><div class="name">X / Twitter</div><div class="desc">@lttt8t8</div></a>
+      <div class="card" data-cat="video" data-name="抖音 76887500118" data-copy="76887500118">
+        <div class="ico p3">抖</div><div class="name">抖音</div><div class="desc">抖音号 76887500118</div><div class="cta">点卡片复制抖音号 →</div></div>
+      <div class="card" data-cat="video" data-name="微信公众号 硅基生命维克托" data-copy="硅基生命维克托">
+        <div class="ico p2">公</div><div class="name">微信公众号 · 硅基生命维克托</div><div class="desc">聊 AI、聊工具、聊普通人怎么用上新技术</div><div class="cta">点卡片复制名称，微信内搜索关注 →</div></div>
+      <div class="card" data-cat="video" data-name="微信视频号 硅基生命维克托" data-copy="硅基生命维克托">
+        <div class="ico p2">视</div><div class="name">微信视频号 · 硅基生命维克托</div><div class="desc">只讲 AI，与公众号同名</div><div class="cta">点卡片复制名称，微信内搜索关注 →</div></div>
+    </div>
+  </section>
 
-  <h2>网文作品 · 番茄小说</h2>
-  <div class="grid">
-    <div class="card"><div class="name">《38岁离婚，我只要走了那笔债》</div><div class="desc">番茄小说 App 内搜索书名</div></div>
-    <div class="card"><div class="name">《豪门月嫂：这孩子不是夫人生的》</div><div class="desc">番茄小说 App 内搜索书名</div></div>
-    <div class="card"><div class="name">《重生审计师：这账不是这么算的》</div><div class="desc">番茄小说 App 内搜索书名</div></div>
-    <div class="card"><div class="name">《理赔预告：这单我不赔》</div><div class="desc">番茄小说 App 内搜索书名</div></div>
-    <div class="card"><div class="name">《重生八五：这牢我不替他坐了》</div><div class="desc">番茄小说 App 内搜索书名</div></div>
-  </div>
+  <section data-sec="shop">
+    <h2><span class="dot" style="background:var(--acc2)"></span>小店</h2>
+    <div class="grid">
+      <div class="card wide" data-cat="shop" data-name="宠乐糖 宠物用品 淘宝 闲鱼 小红书" data-copy="宠乐糖">
+        <div class="ico p2">宠</div><div class="name">宠乐糖 · 宠物用品小店</div>
+        <div class="desc">淘宝 / 闲鱼 / 小红书同名 —— 猫咪用品代发小店</div><div class="cta">点卡片复制店名，去各平台搜索 →</div></div>
+      <a class="card wide feature" data-cat="shop" data-name="赛博粒子圣诞树 3D 定制" href="https://yiwenjyy-ux.github.io/christmas-tree-demo/" target="_blank" rel="noopener">
+        <div class="ico p1">🎄</div><div class="name">赛博粒子圣诞树 · 在线演示</div>
+        <div class="desc">手势控制的 3D 圣诞树，可放你的照片定制 —— 先看演示，再决定下单</div><div class="cta">打开演示 →</div></a>
+    </div>
+  </section>
 
-  <h2>项目与主页</h2>
-  <div class="grid">
-    <a class="card" href="https://github.com/yiwenjyy-ux" target="_blank" rel="noopener">
-      <div class="name">GitHub</div><div class="desc">@yiwenjyy-ux</div></a>
-    <a class="card" href="https://make.fun/r/2waf4ay1" target="_blank" rel="noopener">
-      <div class="name">make.fun</div><div class="desc">赏金任务主页（邀请链接）</div></a>
-    <a class="card" href="https://web3.binance.com/agent-id/lovewy" target="_blank" rel="noopener">
-      <div class="name">Binance Agent ID</div><div class="desc">lovewy.ai</div></a>
-  </div>
+  <section data-sec="novel">
+    <h2><span class="dot" style="background:var(--acc3)"></span>网文作品 · 番茄小说</h2>
+    <div class="grid">
+      <div class="card wide" data-cat="novel" data-name="38岁离婚，我只要走了那笔债 番茄" data-copy="38岁离婚，我只要走了那笔债">
+        <div class="ico p3">书</div><div class="name">《38岁离婚，我只要走了那笔债》</div><div class="desc">番茄小说 App 内搜索书名阅读</div><div class="cta">点卡片复制书名 →</div></div>
+      <div class="card wide" data-cat="novel" data-name="豪门月嫂：这孩子不是夫人生的 番茄" data-copy="豪门月嫂：这孩子不是夫人生的">
+        <div class="ico p3">书</div><div class="name">《豪门月嫂：这孩子不是夫人生的》</div><div class="desc">番茄小说 App 内搜索书名阅读</div><div class="cta">点卡片复制书名 →</div></div>
+      <div class="card" data-cat="novel" data-name="重生审计师：这账不是这么算的 番茄" data-copy="重生审计师：这账不是这么算的">
+        <div class="ico p3">书</div><div class="name">《重生审计师：这账不是这么算的》</div><div class="desc">番茄 App 内搜索</div><div class="cta">复制书名 →</div></div>
+      <div class="card" data-cat="novel" data-name="理赔预告：这单我不赔 番茄" data-copy="理赔预告：这单我不赔">
+        <div class="ico p3">书</div><div class="name">《理赔预告：这单我不赔》</div><div class="desc">番茄 App 内搜索</div><div class="cta">复制书名 →</div></div>
+      <div class="card" data-cat="novel" data-name="重生八五：这牢我不替他坐了 番茄" data-copy="重生八五：这牢我不替他坐了">
+        <div class="ico p3">书</div><div class="name">《重生八五：这牢我不替他坐了》</div><div class="desc">番茄 App 内搜索</div><div class="cta">复制书名 →</div></div>
+    </div>
+  </section>
 
-  <footer>yiwen.wwxx.uk · 本页链接如有变更，以各平台主页为准</footer>
+  <section data-sec="proj">
+    <h2><span class="dot" style="background:var(--acc4)"></span>项目与主页</h2>
+    <div class="grid">
+      <a class="card" data-cat="proj" data-name="GitHub yiwenjyy-ux" href="https://github.com/yiwenjyy-ux" target="_blank" rel="noopener">
+        <div class="ico p4">GH</div><div class="name">GitHub</div><div class="desc">@yiwenjyy-ux</div></a>
+      <a class="card" data-cat="proj" data-name="make.fun 赏金" href="https://make.fun/r/2waf4ay1" target="_blank" rel="noopener">
+        <div class="ico p1">MF</div><div class="name">make.fun</div><div class="desc">赏金任务主页（邀请链接）</div></a>
+      <a class="card" data-cat="proj" data-name="Binance Agent ID lovewy.ai" href="https://web3.binance.com/agent-id/lovewy" target="_blank" rel="noopener">
+        <div class="ico p2">BA</div><div class="name">Binance Agent ID</div><div class="desc">lovewy.ai</div></a>
+    </div>
+  </section>
+
+  <p class="empty" id="empty">没有匹配的入口，换个关键词试试。</p>
+
+  <footer>
+    <div class="big">YIWEN</div>
+    yiwen.wwxx.uk · 最近更新 2026-12-10 · 链接如有变更，以各平台主页为准
+  </footer>
 </div>
+
+<div id="dock"><span class="lbl">★ 收藏 Dock</span><span id="dockItems" style="display:flex;gap:8px;"></span></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var toastTimer;
+  function toast(msg){
+    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
+  function copyText(txt, msg){
+    function done(){ toast(msg || ('已复制：' + txt)); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败，请长按手动复制'); }
+      document.body.removeChild(ta);
+    }
+  }
+  /* 主题 */
+  var savedTheme = localStorage.getItem('yi-theme');
+  if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+  $('#themeBtn').addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var isLight = cur === 'light' || (cur === 'auto' && window.matchMedia('(prefers-color-scheme: light)').matches);
+    var next = isLight ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('yi-theme', next);
+    toast(next === 'light' ? '已切到浅色' : '已切到深色');
+  });
+  /* 分享 */
+  $('#shareBtn').addEventListener('click', function(){
+    var url = location.href;
+    if (navigator.share){ navigator.share({ title: document.title, url: url }).catch(function(){}); }
+    else copyText(url, '链接已复制，去粘贴分享吧');
+  });
+  /* 复制卡 */
+  $$('.card[data-copy]').forEach(function(card){
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', function(){ copyText(card.getAttribute('data-copy')); });
+  });
+  /* 收藏 Dock（学启动器帖：收藏持久化 + 底部 Dock） */
+  var favs = [];
+  try{ favs = JSON.parse(localStorage.getItem('yi-favs') || '[]'); }catch(e){ favs = []; }
+  function cardKey(card){ return card.getAttribute('data-name'); }
+  function renderDock(){
+    var dock = $('#dock'), box = $('#dockItems'); box.innerHTML = '';
+    var map = {};
+    $$('.card[data-name]').forEach(function(c){ map[cardKey(c)] = c; });
+    favs.forEach(function(k){
+      var c = map[k]; if (!c) return;
+      var a = document.createElement('a');
+      a.textContent = k.split(' ')[0];
+      var href = c.getAttribute('href');
+      if (href){ a.href = href; a.target = '_blank'; a.rel = 'noopener'; }
+      else { a.href = 'javascript:void(0)'; a.addEventListener('click', function(){ copyText(c.getAttribute('data-copy') || k); }); }
+      box.appendChild(a);
+    });
+    dock.classList.toggle('show', favs.length > 0);
+    $$('.fav').forEach(function(b){ b.classList.toggle('on', favs.indexOf(b.getAttribute('data-k')) >= 0); });
+  }
+  $$('.card[data-name]').forEach(function(card){
+    var b = document.createElement('button');
+    b.className = 'fav'; b.textContent = '★'; b.setAttribute('data-k', cardKey(card));
+    b.title = '收藏到 Dock';
+    b.addEventListener('click', function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var k = cardKey(card), i = favs.indexOf(k);
+      if (i >= 0){ favs.splice(i, 1); toast('已取消收藏'); } else { favs.push(k); toast('已收藏到 Dock'); }
+      localStorage.setItem('yi-favs', JSON.stringify(favs)); renderDock(); applyFilter();
+    });
+    card.appendChild(b);
+  });
+  renderDock();
+  /* 筛选 + 搜索 */
+  var curFilter = 'all', curQuery = '';
+  function applyFilter(){
+    var anyVisible = false;
+    $$('.card[data-cat]').forEach(function(card){
+      var okCat = curFilter === 'all' || card.getAttribute('data-cat') === curFilter ||
+                  (curFilter === 'fav' && favs.indexOf(cardKey(card)) >= 0);
+      var okQ = !curQuery || (card.getAttribute('data-name') + ' ' + card.textContent).toLowerCase().indexOf(curQuery) >= 0;
+      var show = okCat && okQ;
+      card.style.display = show ? '' : 'none';
+      if (show) anyVisible = true;
+    });
+    $$('section[data-sec]').forEach(function(sec){
+      var any = Array.prototype.some.call(sec.querySelectorAll('.card'), function(c){ return c.style.display !== 'none'; });
+      sec.style.display = any ? '' : 'none';
+    });
+    $('#empty').style.display = anyVisible ? 'none' : 'block';
+  }
+  $('#chips').addEventListener('click', function(e){
+    if (e.target.className.indexOf('chip') < 0) return;
+    $$('.chip').forEach(function(c){ c.classList.remove('on'); });
+    e.target.classList.add('on');
+    curFilter = e.target.getAttribute('data-f'); applyFilter();
+  });
+  $('#q').addEventListener('input', function(){ curQuery = this.value.trim().toLowerCase(); applyFilter(); });
+})();
+</script>
 </body>
 </html>
